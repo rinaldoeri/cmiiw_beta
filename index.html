@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMIIW - MWR</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>CMIIW 2.2.1<span class="ver"> - Contract Management Lines Validation Wrong Input Tools</span></h1>
+
+  <div class="card upload-card" id="dropZone">
+    <input type="file" id="fileInput" accept=".xlsx,.xlsm" hidden>
+    <button class="btn" id="chooseFileBtn" type="button">Browse</button>
+    <span id="fileNameLabel">Belum ada Contract Lines yang di Upload</span>
+    <button class="btn primary" id="validateBtn" disabled>Validate</button>
+    <span class="drop-hint">atau Drag &amp; Drop file Contract Lines ke area ini</span>
+  </div>
+
+  <div id="statusBanner"></div>
+
+  <div class="card summary-card" id="summaryCard" hidden>
+    <div class="badge total" id="badgeTotal"></div>
+    <div class="badge error" id="badgeError"></div>
+    <div class="badge warning" id="badgeWarning"></div>
+    <button class="btn clear-filter-btn" id="clearFilterBtn" type="button" disabled>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 4h18l-7 8.5v6.5l-4 2v-8.5L3 4z" stroke-linejoin="round"/>
+        <line x1="4" y1="4" x2="20" y2="20"/>
+      </svg>
+      Clear Filter
+    </button>
+  </div>
+
+  <div class="card table-card" id="tableCard" hidden>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-kolom">Kolom <button class="caret-btn" data-col="kolom" type="button">&#9662;</button></th>
+            <th class="col-line">Line <button class="caret-btn" data-col="line" type="button">&#9662;</button></th>
+            <th class="col-type">Type <button class="caret-btn" data-col="type" type="button">&#9662;</button></th>
+            <th>Logs <button class="caret-btn" data-col="msg" type="button">&#9662;</button></th>
+          </tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>Requires updated browser (Chrome/Edge 80+, Firefox 113+, Safari 16.4+).</footer>
+  <footer>&copy; 2026 SCM System SHU</footer>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal-box">
+    <div class="modal-icon" id="modalIcon"></div>
+    <p class="modal-message" id="modalMessage"></p>
+    <button class="btn primary modal-ok" id="modalOkBtn" type="button">OK</button>
+  </div>
+</div>
+	<script src="script.js"></script>
+</body>
+</html>
